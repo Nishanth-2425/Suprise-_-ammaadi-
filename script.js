@@ -12,51 +12,51 @@
   // 12 personal photos extracted from the user's upload
   const PHOTOS = [
     {
-      src: "images/photo1.jpg",
+      src: "photo1.jpg",
       caption: "Always looking up, dreaming bright — and shining brighter than every star above. ✨"
     },
     {
-      src: "images/photo2.jpg",
+      src: "photo2.jpg",
       caption: "Grace, elegance, and a smile that turns an ordinary moment into magic. 🖤❤️"
     },
     {
-      src: "images/photo3.jpg",
+      src: "photo3.jpg",
       caption: "Pure sunshine and the cutest smile — you make even the simplest days feel warm. 🥹"
     },
     {
-      src: "images/photo4.jpg",
+      src: "photo4.jpg",
       caption: "So soft, so serene, so effortlessly lovely — like poetry brought to life. 🌸"
     },
     {
-      src: "images/photo5.jpg",
+      src: "photo5.jpg",
       caption: "Timeless charm wrapped in tradition, glowing with a warmth that's all your own. 💛"
     },
     {
-      src: "images/photo6.jpg",
+      src: "photo6.jpg",
       caption: "Every celebration is brighter because of you — wishing you a lifetime of sweet moments. 🎂💗"
     },
     {
-      src: "images/photo7.jpg",
+      src: "photo7.jpg",
       caption: "Your playful side is honestly one of my absolute favourite things about you. 🐶💕"
     },
     {
-      src: "images/photo8.jpg",
+      src: "photo8.jpg",
       caption: "Quiet beauty and kind eyes — the kind of calm that feels like home. 💙"
     },
     {
-      src: "images/photo9.jpg",
+      src: "photo9.jpg",
       caption: "A little finger heart and the happiest grin — you carry joy everywhere you go. 🫶"
     },
     {
-      src: "images/photo10.jpg",
+      src: "photo10.jpg",
       caption: "Never lose this fun, goofy sparkle — you make every memory unforgettable. 🎨❤️"
     },
     {
-      src: "images/photo11.jpg",
+      src: "photo11.jpg",
       caption: "May your light always shine this gently and warmly through every season of life. 🪔✨"
     },
     {
-      src: "images/photo12.jpg",
+      src: "photo12.jpg",
       caption: "My favourite sight to end the year with — and the one I want to cheer for all through 2027. ❤️"
     }
   ];
