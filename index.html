@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ❤️ — A Special Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Aurora & Stars/Fireworks Canvas -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="heart-burst-layer" aria-hidden="true"></div>
+
+  <!-- Optional Background Music (drop your own music.mp3 in the same folder; gentle built-in melody plays if missing) -->
+  <audio id="bg-music" src="music.mp3" loop preload="none"></audio>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Toggle romantic background music">
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <span id="music-label">Play Music</span>
+  </button>
+
+  <!-- ==================== 1. Password Protection Screen ==================== -->
+  <section id="lock-screen" class="lock-screen" aria-label="Password Protected Welcome Screen">
+    <div id="lock-card" class="glass-card lock-card">
+      <div class="lock-badge" aria-hidden="true">🔐</div>
+      <h1 class="lock-title">A Special Surprise For You ❤️</h1>
+      <p class="lock-subtitle">Enter our little secret passcode to open your New Year 2027 surprise ✨</p>
+
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            id="password-input"
+            class="lock-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="Enter password..."
+            aria-label="Enter secret password"
+            required
+          />
+          <button id="toggle-eye" class="toggle-eye" type="button" aria-label="Show password">👁️</button>
+        </div>
+
+        <p id="lock-error" class="lock-error" role="alert" aria-live="polite"></p>
+
+        <button id="unlock-btn" class="glow-btn" type="submit">
+          Unlock Surprise ❤️
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== Main Surprise Website ==================== -->
+  <main id="main-content" class="main-content step-mode">
+    <!-- Subtle Step Progress Bar -->
+    <nav id="step-nav" class="step-nav" aria-label="Surprise progress">
+      <div id="step-pills" class="step-pills"></div>
+      <span id="step-label" class="step-label">Step 1 of 6</span>
+    </nav>
+
+    <!-- 2. Romantic Welcome Screen -->
+    <header class="hero-section step-screen active" data-step="1">
+      <span class="year-pill">✨ Welcome to 2027 ✨</span>
+      <h1 class="hero-title">Happy New Year 2027 ❤️</h1>
+      <p class="hero-subtitle">
+        Another year, another 365 days, but my favourite person will always be YOU! 🥹❤️
+      </p>
+      <div class="hero-actions">
+        <button id="start-journey-btn" class="glow-btn" type="button" data-goto-step="2">
+          Next: Our 12 Memories 📸 →
+        </button>
+        <button id="celebrate-btn" class="glow-btn secondary" type="button">
+          Spark Fireworks 🎆
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. 12 Personal Photo Slides -->
+    <section id="memories-section" class="step-screen" data-step="2" aria-label="12 Personal Photo Slideshow">
+      <div class="section-header">
+        <p class="section-kicker">12 Moments • One Special Person</p>
+        <h2 class="section-title">My Favourite Memories of You 📸</h2>
+      </div>
+
+      <div class="glass-card gallery-card">
+        <div class="slide-topbar">
+          <span id="slide-counter" class="slide-counter">1 / 12</span>
+          <button id="autoplay-btn" class="autoplay-btn" type="button">
+            ▶ Auto Slideshow
+          </button>
+        </div>
+
+        <div id="slide-stage" class="slide-stage">
+          <div id="slide-bg-blur" class="slide-bg-blur" aria-hidden="true"></div>
+          <div class="slide-img-wrap">
+            <img id="slide-photo" class="slide-photo" src="images/photo1.jpg" alt="Memory 1 of 12" />
+          </div>
+        </div>
+
+        <div class="slide-progress-track" aria-hidden="true">
+          <div id="slide-progress-fill" class="slide-progress-fill"></div>
+        </div>
+
+        <div class="slide-caption-box">
+          <p id="slide-caption" class="slide-caption">
+            Always looking up, dreaming bright — and shining brighter than every star above. ✨
+          </p>
+        </div>
+
+        <div class="slide-controls">
+          <button id="prev-btn" class="slide-nav-btn" type="button">❮ Previous</button>
+          <button id="next-btn" class="slide-nav-btn" type="button">Next ❯</button>
+        </div>
+
+        <div id="slide-dots" class="slide-dots" aria-label="Slide selector"></div>
+        <p class="swipe-hint">Tip: Swipe left or right on mobile, or use arrow keys ✨</p>
+        <div class="step-actions">
+          <button class="glow-btn secondary" type="button" data-goto-step="1">← Back</button>
+          <button class="glow-btn" type="button" data-goto-step="3">Next: Special Love Button 💕 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Special Love Button -->
+    <section class="step-screen" data-step="3" aria-label="Special Love Button">
+      <div class="glass-card love-section">
+        <div class="section-header" style="margin-bottom: 4px;">
+          <p class="section-kicker">Tap For A Little Magic</p>
+          <h2 class="section-title">A Pocket Full of Hearts 💕</h2>
+        </div>
+        <p class="love-desc">
+          Every single touch creates a brand-new heart animation and a sweet reminder just for you.
+        </p>
+
+        <button id="love-btn" class="love-trigger-btn" type="button">
+          Touch Here ❤️
+        </button>
+
+        <div class="love-message-display" aria-live="polite">
+          <p id="love-msg-text" class="love-msg-text">Go on, tap the button above ✨</p>
+          <span id="love-style-tag" class="love-style-tag">5 different heart animations waiting for you</span>
+        </div>
+        <div class="step-actions">
+          <button class="glow-btn secondary" type="button" data-goto-step="2">← Back</button>
+          <button class="glow-btn" type="button" data-goto-step="4">Next: Open My Letter 💌 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Beautiful Message Box (Interactive Envelope) -->
+    <section class="letter-section step-screen" data-step="4" aria-label="Interactive New Year Envelope Message">
+      <div class="glass-card envelope-card">
+        <h2 class="envelope-title">A Little Message From My Heart 💌</h2>
+        <p class="envelope-hint">Tap the golden wax seal or the envelope to open your New Year letter</p>
+
+        <div class="envelope-stage">
+          <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open interactive love letter envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-peek">For You, Always ❤️</div>
+            <div class="envelope-front-left"></div>
+            <div class="envelope-front-right"></div>
+            <div class="envelope-front-bottom"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">❤️</div>
+          </div>
+
+          <button id="envelope-toggle-btn" class="glow-btn secondary" type="button">
+            Open Message 💌
+          </button>
+
+          <article id="letter-paper" class="letter-paper" aria-live="polite">
+            <p class="letter-greeting">A Small Letter for Your New Year ❤️</p>
+            <p>
+              As we welcome another year, I just want to wish you a beautiful and peaceful year ahead.
+            </p>
+            <p>
+              I hope this year brings you happiness, good health and many reasons to smile. Please take care of yourself, eat on time, sleep properly and never ignore your health. Don't take too much stress or worry about everything. Sometimes, just relax and enjoy the little moments in life.
+            </p>
+            <p>
+              Keep smiling, stay positive and always believe in yourself. Be the same simple and beautiful person you are. May all your dreams come true, and may every day bring something good into your life.
+            </p>
+            <p>
+              No matter how busy life gets, always remember that your health, happiness and peace matter the most.
+            </p>
+            <p>
+              Wishing you a very Happy New Year! ❤️
+            </p>
+            <p class="letter-signoff">Take care of yourself and stay happy always.<br />— For Nandini (Ammaadi 💛)</p>
+          </article>
+        </div>
+        <div class="step-actions">
+          <button class="glow-btn secondary" type="button" data-goto-step="3">← Back</button>
+          <button class="glow-btn" type="button" data-goto-step="5">Next: One More Thing... 🎆 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Final Surprise Screen -->
+    <section id="final-surprise" class="glass-card final-section step-screen" data-step="5" aria-label="Final New Year Surprise">
+      <p class="section-kicker">🎆 Until Next Year &amp; Always 🎆</p>
+      <h2 class="final-title">One More Thing... ❤️</h2>
+
+      <div class="big-heart-wrap" aria-hidden="true">
+        <div class="big-heart-halo"></div>
+        <div class="big-glow-heart">❤️</div>
+      </div>
+
+      <p class="final-message">
+        Thank you for making my life more beautiful. I wish you endless happiness, beautiful memories and a wonderful 2027. Happy New Year, My Special Person! ❤️
+      </p>
+
+      <button id="hug-btn" class="glow-btn" type="button">
+        One Last Hug 🤗
+      </button>
+      <div class="step-actions">
+        <button class="glow-btn secondary" type="button" data-goto-step="4">← Back</button>
+        <button class="glow-btn secondary" type="button" data-goto-step="6">Write Your Opinion 💛 →</button>
+      </div>
+    </section>
+
+    <!-- 8. Personal Opinion / Note Box for Nandini (Ammaadi) -->
+    <section id="opinion-section" class="glass-card opinion-section step-screen" data-step="6" aria-label="Write your opinion for me">
+      <p class="section-kicker">💛 A Little Space Just For You 💛</p>
+      <h2 class="section-title">Write Your Opinion, Ammaadi 💛</h2>
+      <p class="opinion-desc">
+        Hey Nandini, before you leave — write whatever is in your heart about this little surprise or your wish for us in 2027. Every word you save here is treasured forever.
+      </p>
+
+      <form id="opinion-form" class="opinion-form" autocomplete="off">
+        <div class="opinion-field">
+          <label for="opinion-name" class="opinion-label">From</label>
+          <input
+            id="opinion-name"
+            class="opinion-input"
+            type="text"
+            value="Nandini (Ammaadi 💛)"
+            aria-label="Your name"
+          />
+        </div>
+
+        <div class="opinion-field">
+          <label for="opinion-text" class="opinion-label">Your Message / Opinion</label>
+          <textarea
+            id="opinion-text"
+            class="opinion-textarea"
+            rows="4"
+            placeholder="Write your honest thoughts, a cute note, or a 2027 wish here... 💛"
+            required
+          ></textarea>
+        </div>
+
+        <div class="opinion-actions">
+          <button id="save-opinion-btn" class="glow-btn" type="submit">
+            Save My Opinion 💛
+          </button>
+          <button id="copy-opinion-btn" class="glow-btn secondary" type="button">
+            Copy Note 📋
+          </button>
+        </div>
+        <p id="opinion-status" class="opinion-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="saved-opinions-wrap" class="saved-opinions-wrap">
+        <div class="saved-opinions-header">
+          <span>Saved Notes (<span id="saved-count">0</span>)</span>
+          <span class="saved-hint">Stored in browser localStorage</span>
+        </div>
+        <div id="saved-opinions-list" class="saved-opinions-list"></div>
+      </div>
+      <div class="step-actions">
+        <button class="glow-btn secondary" type="button" data-goto-step="5">← Back</button>
+        <button class="glow-btn" type="button" data-goto-step="1">Replay From Start ✨</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Made with warmth &amp; care for a beautiful 2027 ✨❤️
+    </footer>
+  </main>
+
+  <!-- Full-Screen Hug Animation Overlay -->
+  <div id="hug-overlay" class="hug-overlay" role="dialog" aria-modal="true" aria-label="Warm New Year Hug Animation">
+    <div class="hug-big-icon" aria-hidden="true">🤗</div>
+    <h2 class="hug-text">Sending You The Warmest Hug! ❤️</h2>
+    <p class="hug-sub">May 2027 wrap you in joy, laughter, peace, and all the love your heart can hold.</p>
+    <button id="close-hug-btn" class="glow-btn secondary" type="button">
+      Replay Anytime ✨
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
